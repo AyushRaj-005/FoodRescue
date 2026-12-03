@@ -10,9 +10,17 @@ const addFoodForm = document.querySelector("#add-food-form");
 const quantityInput = document.querySelector("#food-quantity");
 const formMessage = document.querySelector("#form-message");
 const claimedCount = document.querySelector("#claimed-count");
+const homeNavigationLink = document.getElementById("home-navigation-link");
+const foodNameInput = document.getElementById("food-name");
+const pickupLocationInput = document.getElementById("pickup-location");
 let isFoodDataLoaded = false;
 let hasFoodLoadError = false;
 let canSaveFoodItems = true;
+
+homeNavigationLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    window.location.href = "#home";
+});
 
 function isValidFoodItem(foodItem) {
     if (foodItem === null || typeof foodItem !== "object" || Array.isArray(foodItem) ||
@@ -251,36 +259,33 @@ addFoodForm.addEventListener("input", function () {
     formMessage.classList.remove("error");
 });
 
-addFoodForm.addEventListener("invalid", function () {
-    formMessage.textContent = "";
-    formMessage.classList.remove("error");
-}, true);
-
 addFoodForm.addEventListener("submit", function (event) {
     event.preventDefault();
     formMessage.textContent = "";
     formMessage.classList.remove("error");
 
     if (!addFoodForm.checkValidity()) {
+        formMessage.textContent = "Please complete all required fields and enter a quantity of at least 1.";
+        formMessage.classList.add("error");
         addFoodForm.reportValidity();
         return;
     }
 
-    const foodName = document.querySelector("#food-name").value.trim();
-    const pickupLocation = document.querySelector("#pickup-location").value.trim();
+    const foodName = foodNameInput.value.trim();
+    const pickupLocation = pickupLocationInput.value.trim();
     const quantity = Number(quantityInput.value);
 
     if (!foodName) {
         formMessage.textContent = "Enter a food name using at least one non-space character.";
         formMessage.classList.add("error");
-        document.querySelector("#food-name").focus();
+        foodNameInput.focus();
         return;
     }
 
     if (!pickupLocation) {
         formMessage.textContent = "Enter a pickup location using at least one non-space character.";
         formMessage.classList.add("error");
-        document.querySelector("#pickup-location").focus();
+        pickupLocationInput.focus();
         return;
     }
 

@@ -37,7 +37,10 @@ a:focus-visible {
 
 .container {
     width: min(1120px, calc(100% - 48px));
+    max-width: none;
     margin: 0 auto;
+    padding-right: 0;
+    padding-left: 0;
 }
 
 .skip-link {
@@ -61,7 +64,7 @@ a:focus-visible {
 
 .navigation {
     min-height: 82px;
-    display: flex;
+    display: flex;  
     align-items: center;
     justify-content: space-between;
     gap: 24px;
